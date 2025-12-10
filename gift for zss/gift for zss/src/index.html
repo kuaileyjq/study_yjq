@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给最爱的你 ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="floating-bg">
+    <div class="floating-bubble bubble-1"></div>
+    <div class="floating-bubble bubble-2"></div>
+    <div class="floating-bubble bubble-3"></div>
+    <div class="floating-bubble bubble-4"></div>
+</div>
+
+<!-- 全局导航 -->
+<div class="floating-nav">
+    <button class="nav-btn active" data-target="home"><i class="fas fa-flag-checkered"></i><span>首页</span></button>
+    <button class="nav-btn" data-target="start"><i class="fas fa-home"></i><span>开始</span></button>
+    <button class="nav-btn" data-target="memories"><i class="fas fa-book-heart"></i><span>回忆</span></button>
+    <button class="nav-btn" data-target="promises"><i class="fas fa-list-check"></i><span>心愿</span></button>
+    <button class="nav-btn" data-target="surprise"><i class="fas fa-gift"></i><span>惊喜</span></button>
+</div>
+
+<!-- 新首页 -->
+<div id="home-page" class="page active">
+    <div class="container home-hero">
+        <div class="home-text">
+            <p class="home-subtitle">Hello My Love</p>
+            <h1 class="home-title">以此开启我们的2000天纪念日吧！</h1>
+            <p class="home-desc">点击出发，带你进入专属心动之旅。</p>
+            <button id="home-go" class="btn pulse">出发</button>
+        </div>
+        <div class="home-illustration">
+            <div class="floating-heart-hero"></div>
+            <div class="home-photo" style="background-image: url('images/home-photo.jpg');"></div>
+        </div>
+    </div>
+</div>
+
+<!-- 开始页面 -->
+<div id="start-page" class="page">
+    <div class="container hero">
+        <div class="hero-illustration">
+            <div class="cute-bear">
+                <div class="bear-ear left"></div>
+                <div class="bear-ear right"></div>
+                <div class="bear-face">
+                    <div class="bear-eye left"></div>
+                    <div class="bear-eye right"></div>
+                    <div class="bear-nose"></div>
+                    <div class="bear-blush left"></div>
+                    <div class="bear-blush right"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="title">❤️ 欢迎来到我的心 ❤️</h1>
+            <p class="message">亲爱的，我有一些话想对你说...</p>
+            <p class="instructions">请完成这个小游戏，每一步都有惊喜</p>
+            <div class="hero-actions">
+                <button id="start-btn" class="btn pulse">点击开始冒险</button>
+                <div class="music-control">
+                    <button id="music-toggle">
+                        <i class="fas fa-music"></i> 背景音乐
+                    </button>
+                </div>
+            </div>
+            <div class="pill-tag">专属礼物 · 粉色心动 · 满满都是你</div>
+        </div>
+    </div>
+</div>
+
+<!-- 回忆页面 -->
+<div id="memories-page" class="page">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-book-heart"></i> 我们的小回忆</h2>
+        <div id="memories-grid" class="memories-grid">
+            <!-- 动态生成 -->
+        </div>
+    </div>
+</div>
+
+<!-- 心愿页面 -->
+<div id="promises-page" class="page">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-list-check"></i> 未来心愿单</h2>
+        <div class="promise-toolbar">
+            <button class="btn btn-secondary" id="promise-add">新增心愿</button>
+        </div>
+        <div id="promise-list" class="promise-list">
+            <!-- 动态生成 -->
+        </div>
+    </div>
+</div>
+
+<!-- 惊喜页面 -->
+<div id="surprise-page" class="page">
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-gift"></i> 彩蛋时刻</h2>
+        <div class="surprise-wrapper">
+            <div class="surprise-card" id="surprise-card">
+                <div class="surprise-icon"><i class="fas fa-sparkles"></i></div>
+                <p class="surprise-text" id="surprise-text">点击领取你的专属惊喜</p>
+                <button class="btn btn-secondary" id="surprise-btn">请领取你的惊喜叭</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 小游戏页面 -->
+<div id="game-page" class="page">
+    <div class="container">
+        <div class="game-header">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="progress-text">关卡 <span id="current-level">1</span>/<span id="total-levels">?</span></div>
+            </div>
+            <div class="score-container">
+                <i class="fas fa-heart"></i>
+                <span id="score">0</span> 颗心
+            </div>
+        </div>
+
+        <div class="effect-area" id="effect-area"></div>
+
+        <div class="question-area">
+            <h2 id="question-text"></h2>
+            <div class="options-container" id="options-container"></div>
+        </div>
+
+        <div class="hint-area">
+            <p id="hint-text"></p>
+        </div>
+
+        <button id="back-btn" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> 返回
+        </button>
+    </div>
+</div>
+
+<!-- 结局页面 -->
+<div id="ending-page" class="page">
+    <div class="container">
+        <h1 class="title">🎉 恭喜完成所有关卡！ 🎉</h1>
+        <div class="confetti-container">
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+            <div class="confetti"></div>
+        </div>
+        <div class="final-message" id="final-message"></div>
+        <div class="final-image" id="final-image"></div>
+        <button id="restart-btn" class="btn">
+            <i class="fas fa-redo"></i> 再玩一次
+        </button>
+        <div class="love-letter" id="love-letter"></div>
+    </div>
+</div>
+<!-- 回忆图片弹窗 -->
+<div class="modal" id="memory-modal">
+    <div class="modal-backdrop" id="memory-backdrop"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="memory-close">&times;</button>
+        <img id="modal-image" src="" alt="回忆照片">
+        <div class="modal-text" id="modal-text"></div>
+    </div>
+</div>
+
+<!-- 惊喜弹窗 -->
+<div class="modal" id="gift-modal">
+    <div class="modal-backdrop" id="gift-backdrop"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="gift-close">&times;</button>
+        <img id="gift-image" src="images/iphone17.jpg" alt="惊喜图片">
+        <p class="gift-caption" id="gift-caption">送给你的小惊喜~</p>
+    </div>
+</div>
+
+<!-- 心愿弹窗 -->
+<div class="modal" id="plan-modal">
+    <div class="modal-backdrop" id="plan-backdrop"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="plan-close">&times;</button>
+        <div class="plan-modal-body" id="plan-modal-body"></div>
+    </div>
+</div>
+
+<!-- 心愿表单弹窗 -->
+<div class="modal" id="promise-form-modal">
+    <div class="modal-backdrop" id="promise-form-backdrop"></div>
+    <div class="modal-content">
+        <button class="modal-close" id="promise-form-close">&times;</button>
+        <h3 id="promise-form-title">新增心愿</h3>
+        <div class="form-grid">
+            <input id="promise-form-name" type="text" placeholder="心愿标题">
+            <input id="promise-form-detail" type="text" placeholder="心愿描述">
+            <input id="promise-form-img" type="text" placeholder="封面图片URL（可空）">
+            <textarea id="promise-form-steps" rows="4" placeholder="执行步骤（用换行分隔）"></textarea>
+        </div>
+        <button class="btn btn-secondary" id="promise-form-submit">保存</button>
+    </div>
+</div>
+
+<script src="questions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
